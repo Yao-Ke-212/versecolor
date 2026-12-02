@@ -115,7 +115,7 @@ function supabaseAuthMock() {
 
 // https://vite.dev/config/
 export default defineConfig({
- base: '/VerseColor/',  //
+ base: '/versecolor/',  //
  plugins: [
     react(),
     miaodaDevPlugin(),
