@@ -95,15 +95,16 @@ pnpm build
 
 ### GitHub Pages
 
-已提供 `.github/workflows/deploy-pages.yml`：
+已提供 `.github/workflows/deploy-pages.yml`，构建完成后把 `dist/` 推送到 `gh-pages` 分支：
 
-1. 在仓库 Settings → Pages → Source 选择 **GitHub Actions**；
-2. 在 Settings → Secrets and variables → Actions 添加：
+1. 在仓库 Settings → Pages → Build and deployment，Source 选择 **Deploy from a branch**；
+2. 分支选择 `gh-pages`，目录选 `/ (root)`；
+3. 在 Settings → Secrets and variables → Actions 添加：
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
-3. push 到 `main` 即可自动构建并部署。
+4. push 到 `main` 即可自动构建并更新 `gh-pages`。
 
-工作流会自动把 `VITE_BASE` 设为 `/<仓库名>/`，并生成 `404.html` 以支持前端路由直达。
+当前仓库对应的网址是 `https://yao-ke-212.github.io/versecolor/`。构建时 base 固定为 `/versecolor/`，并生成 `404.html` 以支持前端路由直达（直接访问子路由会返回 404 状态码，但页面能正常渲染）。
 
 ### 自有服务器 / Nginx
 
