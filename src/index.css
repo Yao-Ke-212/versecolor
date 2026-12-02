@@ -1,0 +1,544 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 东方素雅美学设计系统 - 诗色·中华诗词色彩库 */
+
+/* 字体引入 */
+@font-face {
+  font-family: 'Glow Sans SC';
+  src: url('https://resource-static.cdn.bcebos.com/fonts/GlowSansSC-Normal-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* 茶白 - 主背景，温润米白 */
+    --background: 38 35% 94%;
+    /* 黛色 - 主文字，深青黑 */
+    --foreground: 228 18% 22%;
+
+    /* 卡片：略深于背景的米白 */
+    --card: 36 30% 91%;
+    --card-foreground: 228 18% 22%;
+
+    /* 弹窗 */
+    --popover: 36 30% 96%;
+    --popover-foreground: 228 18% 22%;
+
+    /* 鸦青 - 主色调，深青灰 */
+    --primary: 197 18% 28%;
+    --primary-foreground: 38 35% 94%;
+
+    /* 淡赭石 - 次色调 */
+    --secondary: 25 25% 86%;
+    --secondary-foreground: 20 45% 32%;
+
+    /* 静默色 - 柔和灰白 */
+    --muted: 35 20% 88%;
+    --muted-foreground: 220 15% 40%; /* 加深，提高对比度 */
+
+    /* 赭石 - 强调色 */
+    --accent: 20 45% 85%;
+    --accent-foreground: 20 55% 32%;
+
+    /* 破坏色 */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 38 35% 94%;
+
+    /* 边框：淡赭米色 */
+    --border: 35 18% 80%;
+    --input: 35 18% 82%;
+    --ring: 197 18% 28%;
+
+    /* 图表颜色（传统色系）*/
+    --chart-1: 0 55% 55%;    /* 朱红 */
+    --chart-2: 197 30% 42%;  /* 鸦青 */
+    --chart-3: 35 55% 55%;   /* 赭黄 */
+    --chart-4: 140 30% 45%;  /* 竹青 */
+    --chart-5: 270 35% 55%;  /* 紫 */
+
+    /* 侧边栏 */
+    --sidebar-background: 36 28% 89%;
+    --sidebar-foreground: 228 18% 28%;
+    --sidebar-primary: 197 18% 28%;
+    --sidebar-primary-foreground: 38 35% 94%;
+    --sidebar-accent: 35 20% 84%;
+    --sidebar-accent-foreground: 228 18% 28%;
+    --sidebar-border: 35 18% 78%;
+    --sidebar-ring: 197 18% 28%;
+
+    /* 自定义 - 赭石强调 */
+    --zheshi: 20 55% 38%;
+    --zheshi-foreground: 38 35% 94%;
+    /* 水墨动画颜色 */
+    --ink-color: 228 18% 15%;
+  }
+
+  .dark {
+    --background: 228 18% 12%;
+    --foreground: 38 30% 90%;
+    --card: 228 16% 16%;
+    --card-foreground: 38 30% 90%;
+    --popover: 228 16% 14%;
+    --popover-foreground: 38 30% 90%;
+    --primary: 38 30% 82%;
+    --primary-foreground: 228 18% 14%;
+    --secondary: 220 12% 24%;
+    --secondary-foreground: 38 25% 75%;
+    --muted: 220 12% 22%;
+    --muted-foreground: 35 15% 75%; /* 提亮，增加对比度 */
+    --accent: 220 12% 20%;
+    --accent-foreground: 38 25% 80%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 38 35% 94%;
+    --border: 220 12% 26%;
+    --input: 220 12% 26%;
+    --ring: 38 30% 72%;
+    --chart-1: 0 60% 60%;
+    --chart-2: 197 35% 55%;
+    --chart-3: 35 60% 60%;
+    --chart-4: 140 35% 50%;
+    --chart-5: 270 40% 60%;
+    --sidebar-background: 228 18% 10%;
+    --sidebar-foreground: 38 25% 80%;
+    --sidebar-primary: 38 30% 75%;
+    --sidebar-primary-foreground: 228 18% 14%;
+    --sidebar-accent: 220 12% 20%;
+    --sidebar-accent-foreground: 38 25% 80%;
+    --sidebar-border: 220 12% 22%;
+    --sidebar-ring: 38 30% 72%;
+    --zheshi: 20 50% 58%;
+    --zheshi-foreground: 228 18% 12%;
+    --ink-color: 38 25% 85%;
+  }
+}
+
+@layer base {
+  /* 全局基准字号上调（16→17px），Tailwind 以 rem 计量，整站视觉等比放大、更清晰舒展 */
+  html {
+    font-size: 17px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* ===== 自定义水墨圆形光标（JS 驱动，CSS 隐藏系统光标）=====
+     正圆·松烟灰极细墨环·月白微晕·无填充色块·纯 2D
+     三态：静止 / hover 轻扩+淡晕 / 点击微漾
+     PC 鼠标设备生效；触摸设备由 CustomCursor 组件自动跳过 */
+  html, body, * {
+    cursor: none !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Glow Sans SC', 'STSong', '宋体', 'SimSun', 'STKaiti', '楷体', Georgia, serif;
+    letter-spacing: 0.02em;
+    /* 多层宣纸底纹：角落大片水墨晕染 + 云纹/回纹传统纹样 + 宣纸噪点 */
+    background-image:
+      /* 右上角：鸦青深晕染（扩大范围，更有质感）*/
+      radial-gradient(ellipse 65% 48% at 98% 2%, hsl(var(--primary) / 0.10) 0%, transparent 55%),
+      /* 左下角：赭石大片晕染 */
+      radial-gradient(ellipse 60% 62% at 0% 100%, hsl(var(--zheshi) / 0.08) 0%, transparent 52%),
+      /* 左上角：鸦青淡晕 */
+      radial-gradient(ellipse 45% 38% at 2% 5%, hsl(var(--primary) / 0.065) 0%, transparent 58%),
+      /* 右下角：赭石淡晕 */
+      radial-gradient(ellipse 50% 40% at 100% 98%, hsl(var(--zheshi) / 0.062) 0%, transparent 52%),
+      /* 中偏右：水墨扩散晕（模拟宣纸上墨迹自然扩散）*/
+      radial-gradient(ellipse 32% 24% at 78% 35%, hsl(var(--primary) / 0.03) 0%, transparent 60%),
+      /* 中偏左下：赭石细晕 */
+      radial-gradient(ellipse 28% 20% at 22% 68%, hsl(var(--zheshi) / 0.026) 0%, transparent 60%),
+      /* 云纹（传统祥云纹样，低不透明度）*/
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cpath d='M8 40 Q18 20 30 32 Q38 18 50 32 Q58 14 72 32 Q80 18 92 32 Q100 14 114 32 Q122 18 134 32 Q142 14 156 32' stroke='%233d4a5c' stroke-width='0.55' fill='none' opacity='0.065'/%3E%3Cpath d='M8 58 Q18 38 30 50 Q38 36 50 50 Q58 32 72 50 Q80 36 92 50 Q100 32 114 50 Q122 36 134 50 Q142 32 156 50' stroke='%233d4a5c' stroke-width='0.42' fill='none' opacity='0.042'/%3E%3Cpath d='M8 22 Q18 8 28 18 Q34 8 44 18 Q50 4 60 18' stroke='%233d4a5c' stroke-width='0.38' fill='none' opacity='0.032'/%3E%3C/svg%3E"),
+      /* 传统山水纹（淡墨山形）*/
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='70'%3E%3Cpath d='M0 70 Q35 30 70 50 Q105 15 140 45 Q175 8 210 42 Q245 22 280 50' stroke='%233d4a5c' stroke-width='0.6' fill='none' opacity='0.04'/%3E%3Cpath d='M0 70 Q40 40 80 58 Q120 24 160 52 Q200 18 240 48 Q260 36 280 54' stroke='%233d4a5c' stroke-width='0.4' fill='none' opacity='0.028'/%3E%3C/svg%3E"),
+      /* 回纹（四方连续，角落位置）*/
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='none'/%3E%3Cpath d='M2 2 h11 v11 h-11 Z M4 4 h7 v7 h-7 Z' stroke='%233d4a5c' stroke-width='0.48' fill='none' opacity='0.055'/%3E%3Cpath d='M24 24 h11 v11 h-11 Z M26 26 h7 v7 h-7 Z' stroke='%233d4a5c' stroke-width='0.48' fill='none' opacity='0.055'/%3E%3Cpath d='M24 2 h11 v11 h-11 Z M26 4 h7 v7 h-7 Z' stroke='%233d4a5c' stroke-width='0.38' fill='none' opacity='0.035'/%3E%3C/svg%3E"),
+      /* 宣纸细腻噪点 */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
+    background-size:
+      100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+      160px 80px, 280px 70px, 44px 44px, 500px 500px;
+    background-repeat:
+      no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+      repeat-x, repeat-x, repeat, repeat;
+    background-attachment:
+      fixed, fixed, fixed, fixed, fixed, fixed,
+      scroll, scroll, scroll, scroll;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 65% 48% at 98% 2%, hsl(var(--primary) / 0.13) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 62% at 0% 100%, hsl(var(--zheshi) / 0.11) 0%, transparent 52%),
+      radial-gradient(ellipse 45% 38% at 2% 5%, hsl(var(--primary) / 0.08) 0%, transparent 58%),
+      radial-gradient(ellipse 50% 40% at 100% 98%, hsl(var(--zheshi) / 0.09) 0%, transparent 52%),
+      radial-gradient(ellipse 32% 24% at 78% 35%, hsl(var(--primary) / 0.048) 0%, transparent 60%),
+      radial-gradient(ellipse 28% 20% at 22% 68%, hsl(var(--zheshi) / 0.04) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cpath d='M8 40 Q18 20 30 32 Q38 18 50 32 Q58 14 72 32 Q80 18 92 32 Q100 14 114 32 Q122 18 134 32 Q142 14 156 32' stroke='%238090b0' stroke-width='0.55' fill='none' opacity='0.075'/%3E%3Cpath d='M8 58 Q18 38 30 50 Q38 36 50 50 Q58 32 72 50 Q80 36 92 50 Q100 32 114 50 Q122 36 134 50 Q142 32 156 50' stroke='%238090b0' stroke-width='0.42' fill='none' opacity='0.05'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='70'%3E%3Cpath d='M0 70 Q35 30 70 50 Q105 15 140 45 Q175 8 210 42 Q245 22 280 50' stroke='%238090b0' stroke-width='0.6' fill='none' opacity='0.045'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' fill='none'/%3E%3Cpath d='M2 2 h11 v11 h-11 Z M4 4 h7 v7 h-7 Z' stroke='%238090b0' stroke-width='0.48' fill='none' opacity='0.068'/%3E%3Cpath d='M24 24 h11 v11 h-11 Z M26 26 h7 v7 h-7 Z' stroke='%238090b0' stroke-width='0.48' fill='none' opacity='0.068'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='500' height='500' filter='url(%23n)' opacity='0.062'/%3E%3C/svg%3E");
+    background-size:
+      100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+      160px 80px, 280px 70px, 44px 44px, 500px 500px;
+    background-repeat:
+      no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+      repeat-x, repeat-x, repeat, repeat;
+    background-attachment:
+      fixed, fixed, fixed, fixed, fixed, fixed,
+      scroll, scroll, scroll, scroll;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Glow Sans SC', 'STKaiti', '楷体', 'STSong', '宋体', serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* 水墨晕染扩散动画 */
+@keyframes ink-spread {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  60% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+@keyframes ink-ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer utilities {
+  .ink-ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ink-ripple::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--ink-color) / 0.35) 0%, transparent 70%);
+    transform: scale(0);
+    animation: ink-spread 0.8s ease-out forwards;
+    pointer-events: none;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out forwards;
+  }
+
+  .animate-float-in {
+    animation: float-in 0.6s ease-out forwards;
+  }
+
+  .font-song {
+    font-family: 'Glow Sans SC', 'STSong', '宋体', 'SimSun', serif;
+  }
+
+  .font-kai {
+    font-family: 'Glow Sans SC', 'STKaiti', '楷体', 'KaiTi', serif;
+  }
+
+  .text-zheshi {
+    color: hsl(var(--zheshi));
+  }
+
+  .bg-zheshi {
+    background-color: hsl(var(--zheshi));
+  }
+
+  /* 水墨分割线 */
+  .divider-ink {
+    position: relative;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, hsl(var(--border)), transparent);
+  }
+
+  /* 诗词引用样式 */
+  .poem-quote {
+    font-family: 'Glow Sans SC', 'STKaiti', '楷体', serif;
+    letter-spacing: 0.08em;
+    line-height: 2;
+    border-left: 2px solid hsl(var(--primary) / 0.45);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .poem-quote::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 15%;
+    bottom: 15%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, hsl(var(--primary) / 0.6), transparent);
+    border-radius: 2px;
+  }
+
+  /* 色卡悬停效果 */
+  .color-card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .color-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px hsl(var(--foreground) / 0.12);
+  }
+
+  /* 渐变文字 */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--zheshi)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* 毛边卡片效果 */
+  .card-rice-paper {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border) / 0.85);
+    border-radius: var(--radius);
+    /* 宣纸质感：多层内阴影 + 轻微外阴影 */
+    box-shadow:
+      inset 0 1px 0 hsl(var(--background) / 0.92),
+      inset 0 -1px 0 hsl(var(--foreground) / 0.04),
+      0 2px 10px hsl(var(--foreground) / 0.055),
+      0 1px 3px hsl(var(--foreground) / 0.035);
+    background-image:
+      radial-gradient(ellipse 130% 90% at 100% 0%, hsl(var(--primary) / 0.03) 0%, transparent 55%),
+      radial-gradient(ellipse 90% 110% at 0% 100%, hsl(var(--zheshi) / 0.022) 0%, transparent 52%);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .card-rice-paper:hover {
+    box-shadow:
+      inset 0 1px 0 hsl(var(--background) / 0.92),
+      inset 0 -1px 0 hsl(var(--foreground) / 0.04),
+      0 4px 16px hsl(var(--foreground) / 0.08),
+      0 1px 4px hsl(var(--foreground) / 0.04);
+  }
+
+  /* Hero 区域装饰性水墨纹路 */
+  .hero-ink-decor {
+    position: relative;
+  }
+
+  .hero-ink-decor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 70% 55% at 88% 50%, hsl(var(--primary) / 0.055) 0%, transparent 55%),
+      radial-gradient(ellipse 45% 75% at 12% 85%, hsl(var(--zheshi) / 0.04) 0%, transparent 58%),
+      radial-gradient(circle 120px at 50% 20%, hsl(var(--primary) / 0.02) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* 章节装饰线 */
+  .section-divider {
+    position: relative;
+    text-align: center;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, hsl(var(--border)));
+  }
+
+  .section-divider::before {
+    left: 0;
+    background: linear-gradient(to right, transparent, hsl(var(--border)));
+  }
+
+  .section-divider::after {
+    right: 0;
+    background: linear-gradient(to left, transparent, hsl(var(--border)));
+  }
+
+  /* 页面背景装饰图案（水墨晕染渐变纹路）*/
+  .bg-ink-texture {
+    background-image:
+      radial-gradient(ellipse 60% 45% at 85% 15%, hsl(var(--primary) / 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 55% at 15% 80%, hsl(var(--zheshi) / 0.03) 0%, transparent 48%),
+      radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.015) 0%, transparent 70%);
+  }
+
+  /* 动画：淡入 */
+  .animate-fade-in {
+    animation: fade-up 0.4s ease-out both;
+  }
+
+  /* ===== 国风增强装饰元素 ===== */
+
+  /* 章节标题装饰：细线 + 朱点 */
+  .section-title-decor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title-decor::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: linear-gradient(to bottom, hsl(var(--primary) / 0.8), hsl(var(--zheshi) / 0.7));
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* 卡片角落印章装饰 */
+  .seal-corner {
+    position: absolute;
+    bottom: 12px;
+    right: 14px;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid hsl(var(--zheshi) / 0.3);
+    border-radius: 2px;
+    opacity: 0.45;
+  }
+
+  .seal-corner::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 0.75px solid hsl(var(--zheshi) / 0.22);
+    border-radius: 1px;
+  }
+
+  /* 水墨晕染卡片悬停光晕 */
+  .ink-glow-hover {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .ink-glow-hover:hover {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.12),
+      0 6px 24px hsl(var(--primary) / 0.10),
+      0 2px 8px hsl(var(--zheshi) / 0.08);
+  }
+
+  /* 竖排文字装饰 */
+  .text-vertical-decor {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 0.15em;
+    font-family: 'Glow Sans SC', 'STKaiti', '楷体', serif;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.7rem;
+    opacity: 0.55;
+  }
+
+  /* 淡彩晕染分隔线（用于页面分区）*/
+  .divider-wash {
+    position: relative;
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      hsl(var(--primary) / 0.15) 20%,
+      hsl(var(--border) / 0.7) 50%,
+      hsl(var(--zheshi) / 0.12) 80%,
+      transparent 100%
+    );
+  }
+
+  .divider-wash::before {
+    content: '◆';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 6px;
+    color: hsl(var(--zheshi) / 0.4);
+    background: hsl(var(--background));
+    padding: 0 6px;
+    line-height: 1;
+  }
+
+  /* 草书装饰文字（极淡背景印章风）*/
+  .bg-seal-text {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-seal-text::after {
+    content: attr(data-seal);
+    position: absolute;
+    right: -8px;
+    bottom: -12px;
+    font-family: 'STKaiti', '楷体', serif;
+    font-size: 4.5rem;
+    color: hsl(var(--primary) / 0.04);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+/* 气泡灵动浮动：轻微上下漂浮，配合错开延迟形成呼吸感 */
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.bubble-float {
+  animation: bubbleFloat 4.5s ease-in-out infinite;
+  will-change: transform;
+}

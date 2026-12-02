@@ -1,0 +1,118 @@
+import ky, {
+  type KyResponse,
+  type AfterResponseHook,
+  type NormalizedOptions,
+} from 'ky';
+import { createParser, type EventSourceParser } from 'eventsource-parser';
+
+export interface SSEOptions {
+  onData: (data: string) => void;
+  onCompleted?: (error?: Error) => void;
+  onAborted?: () => void;
+}
+
+/**
+ * 创建 SSE AfterResponseHook，用于处理 ky 的流式响应。
+ */
+export function createSSEHook(options: SSEOptions): AfterResponseHook {
+  const hook: AfterResponseHook = async (
+    request: Request,
+    _options: NormalizedOptions,
+    response: KyResponse
+  ) => {
+    if (!response.ok || !response.body) return;
+
+    let completed = false;
+    const finish = (error?: Error): void => {
+      if (completed) return;
+      completed = true;
+      options.onCompleted?.(error);
+    };
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder('utf8');
+    const parser: EventSourceParser = createParser({
+      onEvent: (event) => {
+        if (!event.data) return;
+        for (const chunk of event.data.split('\n')) {
+          options.onData(chunk);
+        }
+      },
+    });
+
+    const read = (): void => {
+      reader
+        .read()
+        .then((result) => {
+          if (result.done) {
+            finish();
+            return;
+          }
+          parser.feed(decoder.decode(result.value, { stream: true }));
+          read();
+        })
+        .catch((error) => {
+          if (request.signal.aborted) {
+            options.onAborted?.();
+            return;
+          }
+          finish(error as Error);
+        });
+    };
+
+    read();
+    return response;
+  };
+
+  return hook;
+}
+
+export interface StreamRequestOptions {
+  functionUrl: string;
+  requestBody: unknown;
+  supabaseAnonKey: string;
+  onData: (data: string) => void;
+  onComplete: () => void;
+  onError: (error: Error) => void;
+  signal?: AbortSignal;
+}
+
+/**
+ * 发送流式请求到 Supabase Edge Function。
+ */
+export async function sendStreamRequest(options: StreamRequestOptions): Promise<void> {
+  const {
+    functionUrl,
+    requestBody,
+    supabaseAnonKey,
+    onData,
+    onComplete,
+    onError,
+    signal,
+  } = options;
+
+  const sseHook = createSSEHook({
+    onData,
+    onCompleted: (error?: Error) => {
+      if (error) onError(error);
+      else onComplete();
+    },
+    onAborted: () => {},
+  });
+
+  try {
+    await ky.post(functionUrl, {
+      json: requestBody,
+      timeout: false,
+      headers: {
+        Authorization: `Bearer ${supabaseAnonKey}`,
+        apikey: supabaseAnonKey,
+        'Content-Type': 'application/json',
+      },
+      signal,
+      hooks: { afterResponse: [sseHook] },
+    });
+  } catch (error) {
+    if (!signal?.aborted) onError(error as Error);
+  }
+}

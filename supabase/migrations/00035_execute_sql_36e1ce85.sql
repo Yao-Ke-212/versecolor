@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_ps_sent_poem ON poem_sentence (poem_id, sent_id); CREATE INDEX IF NOT EXISTS idx_tang_poem_author ON tang_poem (author_id);

@@ -1,0 +1,1 @@
+ALTER TABLE color RENAME COLUMN y10_value TO "Y10_value";

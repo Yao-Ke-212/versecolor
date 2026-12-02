@@ -1,0 +1,6 @@
+project_id = "supabase306709771891814400"
+[auth.email]
+enable_confirmations = false
+
+[auth.phone]
+enable_confirmations = false

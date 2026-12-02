@@ -1,0 +1,1 @@
+COMMENT ON VIEW public.poems IS '{"foreign_keys": [{"columns": ["color_id"], "referenced_table": "colors", "referenced_columns": ["id"]}]}';

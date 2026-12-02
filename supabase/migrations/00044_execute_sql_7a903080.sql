@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.viz_poet_color_stats(); DROP FUNCTION IF EXISTS public.viz_emotion_color_stats(); DROP FUNCTION IF EXISTS public.viz_imagery_color_links();
