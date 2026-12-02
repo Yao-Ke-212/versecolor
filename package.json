@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.deploy.config.ts",
-    "build": "vite build --config vite.deploy.config.ts",
+    "build": "vite build --config vite.deploy.config.ts && node scripts/postbuild.mjs",
     "preview": "vite preview --config vite.deploy.config.ts",
     "typecheck": "tsc -p tsconfig.check.json --noEmit",
     "lint": "biome lint"

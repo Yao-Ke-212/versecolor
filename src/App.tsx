@@ -12,8 +12,10 @@ import { CustomCursor } from '@/components/CustomCursor';
 import { routes } from './routes';
 
 const App: React.FC = () => {
+  // GitHub Pages 项目站点部署在子路径下，路由必须跟随 Vite 的 base。
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
   return (
-    <Router>
+    <Router basename={basename}>
       <LangProvider>
       <AuthProvider>
         <RouteGuard>
