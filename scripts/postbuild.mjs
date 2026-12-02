@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const dist = resolve(process.cwd(), "dist");
@@ -11,4 +11,5 @@ if (!existsSync(index)) {
 }
 
 copyFileSync(index, fallback);
-console.log("postbuild: dist/404.html generated");
+writeFileSync(resolve(dist, ".nojekyll"), "");
+console.log("postbuild: dist/404.html and dist/.nojekyll generated");
